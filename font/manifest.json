@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "cn": [
+    {
+      "file": "LXGW-WenKai-TC.ttf",
+      "family": "LXGW WenKai TC",
+      "stem": "LXGW-WenKai-TC",
+      "lang": "cn"
+    },
+    {
+      "file": "Ma-Shan-Zheng.ttf",
+      "family": "Ma Shan Zheng",
+      "stem": "Ma-Shan-Zheng",
+      "lang": "cn"
+    },
+    {
+      "file": "dimon-shou-xie-ti.otf",
+      "family": "dimon shou xie ti",
+      "stem": "dimon-shou-xie-ti",
+      "lang": "cn"
+    }
+  ],
+  "en": [
+    {
+      "file": "Ordinary-Man.ttf",
+      "family": "Ordinary Man",
+      "stem": "Ordinary-Man",
+      "lang": "en"
+    }
+  ]
+}
