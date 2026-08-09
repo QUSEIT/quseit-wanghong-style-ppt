@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build / temp
+*.tmp
+*.bak
+*.log
+node_modules/
+
+# 临时输出（不提交到 Git）
+output/
+/tmp/
+*.tar.gz
+*.zip
+
+# Sensitive（如果有）
+.env
+.env.local
+
+# 但保留 examples 和 font 目录的所有内容
+!font/CN/.gitkeep
+!font/English/.gitkeep
+!examples/**/.gitkeep

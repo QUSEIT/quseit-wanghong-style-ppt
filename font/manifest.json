@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "cn": [
+    {
+      "file": "LXGW-WenKai-TC.ttf",
+      "family": "LXGW WenKai TC",
+      "stem": "LXGW-WenKai-TC",
+      "lang": "cn"
+    },
+    {
+      "file": "Ma-Shan-Zheng.ttf",
+      "family": "Ma Shan Zheng",
+      "stem": "Ma-Shan-Zheng",
+      "lang": "cn"
+    }
+  ],
+  "en": []
+}
