@@ -1,0 +1,7 @@
+# 强制 LF 换行（防止 Windows 协作时 CRLF 污染导致脚本解析失败）
+*.py text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.json text eol=lf

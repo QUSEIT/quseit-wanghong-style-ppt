@@ -17,11 +17,11 @@
 
 ## 🚀 快速开始
 
-```bash
-# 1. 浏览器打开示例
-# Linux: xdg-open examples/deepseek-v4-flash/index-timeline.html
-# macOS: open examples/deepseek-v4-flash/index-timeline.html
-# Windows: start examples/deepseek-v4-flash/index-timeline.html
+```console
+# 1. 复制模板到 mydeck/（三端通用，无 cp/mv 命令）
+python -c "import shutil, sys; shutil.copy('templates/deck.html', 'mydeck/index.html'); sys.stdout.flush()"
+# 或者直接打开 examples/（无需复制）：
+python -m http.server -d examples   # 浏览器访问 http://localhost:8000/
 
 # 2. 通过 URL 切换字体
 ...?font=LXGW-WenKai-TC      # 霞鹜文楷 TC（默认）
@@ -29,6 +29,8 @@
 ```
 
 打开 HTML 后，**右上角会出现字体切换栏**，一键切换。
+
+> **⚠️ Windows 用户**：所有命令统一用 `python`（Linux 通用别名也行）。不需要 `cp`/`mv`。`pathlib` 自动处理正反斜杠。
 
 ## 📁 目录
 
@@ -71,16 +73,18 @@ z-wanghong-handwritten-ppt/
 
 1. **整理故事线**：总问题 → 3-6 个核心判断 → 证据 → 一句收束；拆 12-24 页
 2. **读视觉规范**：调出 `references/style-guide.md`（颜色、版式、字体策略）
-3. **复制模板**：`cp templates/deck.html mydeck/index.html`
+3. **复制模板**（三端通用）：
+   ```console
+   python -c "import shutil, sys; shutil.copy('templates/deck.html', 'mydeck/index.html'); sys.stdout.flush()"
+   ```
 4. **写正文**：每页 `<section class="slide">` + `<aside class="notes">`
-5. **生成时间轴版**：
-   ```bash
-   python3 scripts/build_timeline.py mydeck/index.html --out mydeck/index-timeline.html
-   # Windows: py scripts\build_timeline.py mydeck\index.html --out mydeck\index-timeline.html
+5. **生成时间轴版**（三端通用，正斜杠路径在 Windows 上同样可解析）：
+   ```console
+   python scripts/build_timeline.py --source mydeck/index.html --out mydeck/index-timeline.html
    ```
 6. **校验 + 实际打开**：
-   ```bash
-   python3 scripts/check_deck.py mydeck/index-timeline.html
+   ```console
+   python scripts/check_deck.py mydeck/index-timeline.html
    ```
 
 详见 `SKILL.md`。
@@ -122,12 +126,12 @@ Hiragino Sans GB → sans-serif
 
 ## 📋 验证清单
 
-```bash
+```console
 # 17 项契约测试（manifest / loader / CSS 跨平台 stack / PNG 删除确认 等）
-python3 tests/test_font_contract.py
+python tests/test_font_contract.py
 
 # 结构检查
-python3 scripts/check_deck.py examples/deepseek-v4-flash/index-timeline.html
+python scripts/check_deck.py examples/deepseek-v4-flash/index-timeline.html
 ```
 
 ## 📜 许可

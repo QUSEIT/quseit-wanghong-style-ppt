@@ -19,6 +19,12 @@ metadata:
       v2.1.0: 删 render.sh / HanziPen 校验 / 跨平台 fallback stack
 ---
 
+---
+
+> **⚠️ 三平台兼容**：三端均使用 `python` 命令（Windows 装 Python 时勾「Add to PATH」）；文件操作用 Python `shutil`，无 `cp`/`mv`；路径用 `pathlib.Path` 自动适配正反斜杠。详见 `references/pitfalls.md` P9。
+
+---
+
 # 王虹学术手写风 HTML 幻灯片
 
 把内容做成一套安静、工整、逻辑清楚、信息密度高的手写学术报告。视觉接近 Notability 数字手写页，强调「一页一个问题」与连续推导。**唯一产物**：HTML 时间轴版。
@@ -57,8 +63,10 @@ metadata:
 
 ### 3. 复制模板
 
-```bash
-cp templates/deck.html mydeck/index.html
+三端通用（`cp` 在 Windows 上不存在，用 Python `shutil` 替代）：
+
+```console
+python -c "import shutil, sys; shutil.copy('templates/deck.html', 'mydeck/index.html'); sys.stdout.flush()"
 ```
 
 模板已含：CSS 引用、内联 manifest、font-loader.js、6 页骨架。HTML 字段约定见 `references/output-template.md`。
@@ -79,19 +87,20 @@ cp templates/deck.html mydeck/index.html
 
 ### 5. 生成时间轴版（唯一产物）
 
-```bash
-# Linux / macOS
-python3 scripts/build_timeline.py mydeck/index.html --out mydeck/index-timeline.html
-# Windows
-py scripts\build_timeline.py mydeck\index.html --out mydeck\index-timeline.html
+三端通用命令（统一用 `python`，正斜杠路径在 Windows 上同样可解析）：
+
+```console
+python scripts/build_timeline.py --source mydeck/index.html --out mydeck/index-timeline.html
 ```
+
+> Windows 用户也可以用 `py scripts\build_timeline.py --source mydeck\index.html --out mydeck\index-timeline.html`（Python Launcher 推荐用法），效果相同。
 
 时间轴版把每页拆多步（标题、每个框、每行文字、每张图），按空格逐条出现，接近 Office PPT。**单文件、内联全部样式 + runtime，不依赖外部资源**。
 
 ### 6. 校验 + 打开
 
-```bash
-python3 scripts/check_deck.py mydeck/index-timeline.html
+```console
+python scripts/check_deck.py mydeck/index-timeline.html
 ```
 
 浏览器打开后确认：中文正常显示、切换栏可切换、左右键/空格翻页、F 全屏、无溢出。发现问题改 mydeck/index.html，重跑 #5。

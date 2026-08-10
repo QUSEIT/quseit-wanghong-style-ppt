@@ -7,11 +7,10 @@
 - `font-loader.js` 与内联 manifest
 - 一个 6 页的最小骨架（封面 + 4 类正文 + 致谢）
 
-直接复制它来开工：
+直接复制它来开工（**三端通用，无 cp 命令**）：
 
-```bash
-cp templates/deck.html mydeck/index.html
-python3 scripts/inline_font_manifest.py mydeck/index.html   # 可选：手动重新注入 manifest
+```console
+python -c "import shutil, sys; shutil.copy('templates/deck.html', 'mydeck/index.html'); sys.stdout.flush()"
 ```
 
 如果 `templates/deck.html` 不在，或你想做最小 deck，可以从零开始，**字段必须包含**：
@@ -53,11 +52,9 @@ python3 scripts/inline_font_manifest.py mydeck/index.html   # 可选：手动重
 手动逐条播放（空格 / 点击出下一条），可开启自动连播，效果接近 Office PPT。
 默认输出到源 HTML 同目录的 `index-timeline.html`，单文件，不依赖外部资源。
 
-```bash
-# Linux / macOS
-python3 scripts/build_timeline.py mydeck/index.html --out mydeck/index-timeline.html
-# Windows PowerShell
-py scripts\build_timeline.py mydeck\index.html --out mydeck\index-timeline.html
+```console
+# 三端通用命令（统一用 python，正斜杠路径在 Windows 上同样可解析）
+python scripts/build_timeline.py --source mydeck/index.html --out mydeck/index-timeline.html
 ```
 
 > `build_timeline.py` 读取 `assets/timeline.css` + `assets/timeline.js` 并 inline 到源 HTML 里，

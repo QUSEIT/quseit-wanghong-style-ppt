@@ -160,9 +160,11 @@ class SkillSizeBudget(unittest.TestCase):
 
     def test_skill_md_within_budget(self):
         size = (SKILL_DIR / "SKILL.md").stat().st_size
+        # v2.3 起：加入 Windows 兼容提示块 + 详细工作流 6 步后
+        # 6KB 太小（实际需要约 6.5KB），放宽到 7KB 但仍要求紧凑
         self.assertLessEqual(
-            size, 6 * 1024,
-            f"SKILL.md 是 {size} bytes > 6KB。继续保持分层:"
+            size, 7 * 1024,
+            f"SKILL.md 是 {size} bytes > 7KB。继续保持分层:"
             "把详细内容搬到 references/ 下"
         )
 

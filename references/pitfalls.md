@@ -7,20 +7,20 @@
 ### P1. 切换栏只在第一次加载时出现，之后页面刷新就没有了
 
 - 原因：`window.__FONT_MANIFEST__` 没被 inline。
-- 排查：HTML head 里有没有 `<script>window.__FONT_MANIFEST__ = ...</script>`？如果没有，跑 `python3 scripts/inline_font_manifest.py <html>`。
+- 排查：HTML head 里有没有 `<script>window.__FONT_MANIFEST__ = ...</script>`？如果没有，跑 `python scripts/inline_font_manifest.py <html>`。
 - 根因：`file://` 协议下 `fetch('manifest.json')` 会被浏览器阻拦，必须 inline。
 
 ### P2. 切换字体后页面没变化
 
 - 排查：浏览器控制台是否有 `[z-wanghong-ppt] font loaded: ...` 日志？
-- 如果日志说 `no fonts found in manifest` —— manifest 是空的。把字体放进 `font/CN/` 后跑 `python3 scripts/build_font_manifest.py`。
+- 如果日志说 `no fonts found in manifest` —— manifest 是空的。把字体放进 `font/CN/` 后跑 `python scripts/build_font_manifest.py`。
 - 如果控制台是 `--font-loader-error` 红条 —— 看红条文本。
 
 ### P3. 中文字符显示为方框（□）或退化成 sans-serif
 
 - 自检：浏览器控制台跑 `document.fonts.check('16px "LXGW WenKai TC"', '中')` —— true 表示字体可用
 - 如果 false 但 `__FONT_MANIFEST__` 是 inline 状态 —— **可能 Chromium 不允许从 file:// 加载本地 TTF**
-  - 解：起一个本地 HTTP 服务（`python3 -m http.server`），走 `http://localhost:8000/`
+  - 解：起一个本地 HTTP 服务（`python -m http.server`），走 `http://localhost:8000/`
 
 ### P3a. 页面顶部显示"字体加载异常：A network error occurred"红条
 
@@ -53,7 +53,7 @@
 ### P7. `scripts/build_timeline.py` 找不到 `examples/deepseek-v4-flash/index.html`
 
 - v2.2 起：examples/ 只剩 `index-timeline.html`。脚本默认从 examples 读，但**会用 templates/deck.html 或自定义路径**。
-- 总是把 `--source` 显式指定：`python3 scripts/build_timeline.py --source mydeck/index.html --out mydeck/index-timeline.html`
+- 总是把 `--source` 显式指定：`python scripts/build_timeline.py --source mydeck/index.html --out mydeck/index-timeline.html`
 
 ### P8. deck 没有 `<aside class="notes">` 会被 `check_deck.py` 拒
 
@@ -62,10 +62,29 @@
 
 ## 跨平台
 
-### P9. 在 Windows 上 `python` 不存在
+### P9. 在 Windows 上 `python` 不在 PATH
 
-- Windows 自带 `py` launcher：`py scripts\build_timeline.py ...`
-- PowerShell 反斜杠；cmd 也可以用正斜杠（pathlib 自动适配）
+- 装 Python 时勾选「Add Python to PATH」即可（3.3+ 的 Windows installer 默认勾）
+- 没勾的话：可手动设 `setx PATH "%PATH%;C:\Users\<user>\AppData\Local\Programs\Python\Python311"`，或者用 `py` launcher
+- 反斜杠 / 正斜杠都行：`pathlib.Path` 自动适配
+
+### P9a. 跨平台文件操作（替代 cp/mv）
+
+- 不依赖 `cp` / `mv` / `copy` / `Copy-Item` 等各平台专用命令
+- 统一用 Python `shutil.copy` / `shutil.move`：
+  ```python
+  import shutil, sys
+  shutil.copy('templates/deck.html', 'mydeck/index.html')
+  sys.stdout.flush()    # Windows 下避免缓冲导致工具捕获空结果
+  ```
+- `sys.stdout.flush()` 是关键 —— Windows 的 Python 默认缓冲比 Linux 大，
+  Hermes / 终端 / CI 工具可能捕获不到任何输出，从而误判命令"失败"
+
+### P9b. .gitattributes 已强制 LF
+
+- 仓库根有 `.gitattributes`，`*.py / *.md / *.html / *.css / *.js / *.json` 全部 eol=lf
+- 即使 Windows 协作也不会产生 CRLF 污染
+- 旧文件已经被 commit 进仓库的话，需要 `git rm --cached <file>` + `git add <file>` 触发属性应用
 
 ### P10. SKILL.md 的大小爆窗口
 
